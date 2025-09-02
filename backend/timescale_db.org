@@ -1,0 +1,7 @@
+#+title: Timescale Db
+
+* Introduction
+- HyperTables are just postgress tables
+- each hyperTables are made with child tables called "chunks"
+- Each chunk is assigned a range of time, and only contains data from that range
+- When you run a query, TimescaleDB identifies the correct chunk and runs the query on it, instead of going through the entire table

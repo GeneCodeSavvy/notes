@@ -1,0 +1,36 @@
+#+title: Starter
+
+* Introduction
+- initializing an app : ~const app = express()~
+- initializing an Router : ~const route = express.Router()~
+- app.use(express.json()) - this makes express backend convert the stringfied json received as the request to json format.
+- add.use(express.cookieParser()) - this allows parsing cookies
+- Routers in fucking amazing
+- try using params and queries in get requests, as much as possible. Don't sent the whole body, and then parse in the front end.
+
+* Basic Routing
+- Routing refers to determinng the application's response on a specific user requests
+- Each route can have more than one handler functions, which are when the route is matched.
+- ~app.METHOD(PATH, HANDLER)~ is the syntax for routing.
+
+* Methods :
+- get : quering
+- post : something creating in the backend
+- put : update data in the backend
+- delete : remove data in the backend
+
+* ETags :
+- In Express.js, ETags are unique identifiers generated for response content to help with caching.
+- They allow the server to tell if content has changed since the last request by the client.
+- If content is unchanged, the server responds with a 304 Not Modified status, saving bandwidth.
+- Express generates weak ETags by default but can be configured for strong ETags or disabled.
+- Using ETags improves performance by reducing unnecessary data transfer between client and server.
+
+* Nginx or HAProxy
+- caching servers, or load balancers
+- no matter how optimized your app is, it can only handle a limited amount of traffic.
+- A load balancer is usually a reverse proxy that orchestrates traffic to and from multiple application instances and servers.
+
+* Middle-Wares
+- this is used for making code comply with DRY principles.
+- express.use(something) the "something" is middleware.

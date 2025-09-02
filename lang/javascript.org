@@ -1,0 +1,126 @@
+#+title: Javascript
+
+* Promises
+* Async and Await
+* Constructors
+** Introduction
+Constructor functions technically are regular functions. There are two conventions though:
+
+- They are named with capital letter first.
+- They should be executed only with "new" operator.
+#+begin_src javascript
+function User(name) {
+  this.name = name;
+  this.isAdmin = false;
+}
+
+let user = new User("Jack");
+
+alert(user.name); // Jack
+alert(user.isAdmin); // false
+#+end_src
+
+#+begin_src javascript
+let user = new function() {
+  this.name = "John";
+  this.isAdmin = false;
+};
+#+end_src
+
+* OOP
+** Class Syntax
+#+begin_src javascript
+class MyClass {
+  // class methods
+  constructor() { ... }
+  method1() { ... }
+  method2() { ... }
+  method3() { ... }
+  ...
+}
+#+end_src
+- Then use ~new MyClass()~ to create a new object with all the listed methods.
+- The ~constructor()~ method is called automatically by new, so we can initialize the object there.
+- class is a function.
+
+** getters and setters
+#+begin_src javascript
+class User {
+
+  constructor(name) {
+    // invokes the setter
+    this.name = name;
+  }
+
+  get name() {
+    return this._name;
+  }
+
+  set name(value) {
+    if (value.length < 4) {
+      alert("Name is too short.");
+      return;
+    }
+    this._name = value;
+  }
+
+}
+
+let user = new User("John");
+alert(user.name); // John
+
+user = new User(""); // Name is too short.
+#+end_src
+
+** Computed names
+#+begin_src javascript
+class User {
+
+  ['say' + 'Hi']() {
+    alert("Hello");
+  }
+
+}
+
+new User().sayHi();
+#+end_src
+
+** Class fields
+#+begin_src javascript
+class User {
+  name = "John";
+
+  sayHi() {
+    alert(`Hello, ${this.name}!`);
+  }
+}
+
+new User().sayHi(); // Hello, John!
+#+end_src
+previously, only methods were supported. Now fields like "name" can be added to objects with "=" syntax.
+
+** Bound methods with class fields
+#+begin_src javascript
+class Button {
+  constructor(value) {
+    this.value = value;
+  }
+
+  click() {
+    alert(this.value);
+  }
+}
+
+let button = new Button("hello");
+
+setTimeout(button.click, 1000); // undefined
+#+end_src
+
+This did not work because =setTimeout= points to the function only, but the ~this~ of the function gets lost, when the setTimeOut executes the function.
+This would work if click function was a arrow function.
+
+* Where to use OOP and Constructor
+#+BEGIN_NOTES
+When we need to create objects, constructors are used.
+Classes can have methods, and are better objects.
+#+END_NOTES

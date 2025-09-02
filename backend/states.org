@@ -1,0 +1,13 @@
+#+title: States
+
+* Statefull and Stateless Backends
+- most of the time, backend doesn't store any data, database does
+- stateless backends and statefull databases
+
+- sometimes it makes sense, to store the state in servers in memory / cache.
+- for real-time games, like chess and counter-strike
+
+* State Management
+** Subscribing
+- users subscribe to servers, and servers hold the state so that the same users join the same server.
+- where a lot of users join the same server, more than they can handle multiple users can hold the same server.

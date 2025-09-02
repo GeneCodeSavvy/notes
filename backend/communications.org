@@ -1,0 +1,98 @@
+#+title: Communications
+
+* Introduction
+Why does one need more than one backend? security, modularity, maintainableness, analytics.
+This is micro-services btw.
+
+These backends need to talk to each other, we'll be introducing these types of communications in the blog.
+
+* Types of Communications
+** Synchronous ( Strong Coupling )
+waiting for a response
+1. HTTP ( REST/ GRAPHQL )
+
+** Asynchronous ( Weak Coupling )
+don't wait for a response
+1. [[Messaging queues]]
+2. Pub Subs
+3. Server-Sent Events
+
+** Debatable
+1. quic
+2. webRTC
+3. [[WebSockets]]
+
+
+* HTTP
+- HTTP = HyperText Transfer Protocol
+** Connection Setup
+- Server "listens" on a specific port (80 = HTTP, 443 = HTTPS).
+- Client (browser, curl, Postman, etc.) makes a request to server's IP + port.
+- Since HTTP rides on TCP, there’s a three-way handshake:
+  1. Client → SYN (synchronize packet)
+  2. Server → SYN-ACK (synchronize packet, and acknowledgement packet)
+  3. Client → ACK
+- After that, connection is established and ready for HTTP messages.
+
+** HTTP Request
+- Sent from client → server.
+- Structure:
+  - Request line: what I want (e.g. GET /index.html HTTP/1.1)
+  - Headers: metadata (Host, User-Agent, Content-Type, etc.)
+  - Body (optional): actual data (only for POST, PUT, PATCH, etc.)
+
+Example:
+#+begin_example
+GET / HTTP/1.1
+Host: example.com
+User-Agent: Chrome
+#+end_example
+
+** HTTP Response
+- Sent from server → client.
+- Structure:
+  - Status line: protocol + status code (e.g. HTTP/1.1 200 OK)
+  - Headers: metadata (Content-Type, Content-Length, Cache-Control, etc.)
+  - Body: actual content (HTML, JSON, image, etc.)
+
+Example:
+#+begin_example
+HTTP/1.1 200 OK
+Content-Type: text/html
+Content-Length: 1256
+
+<html>...</html>
+#+end_example
+
+** Key Things to Remember
+- HTTP is *stateless* → each request is independent.
+  - Sessions, cookies, tokens = hacks to make it "stateful."
+- Common Methods: GET, POST, PUT, DELETE, PATCH
+- Status Codes:
+  - 2xx = success (200 OK, 201 Created)
+  - 3xx = redirect (301, 302)
+  - 4xx = client error (404 Not Found, 401 Unauthorized)
+  - 5xx = server error (500 Internal Server Error)
+- HTTPS = HTTP + TLS encryption
+
+** TL;DR
+- HTTP rides on TCP.
+- Client sends request → server sends response.
+- Stateless by default.
+- Everything I see on the web or through APIs follows this cycle.
+* Websockets
+- WebSockets provide a way to establish a ~persistent~, fully duplex communication channel over a single TCP connection between the client (typically the browser) and server.
+- These are used in fast communication scenerios where traditional http communications becomes unfeasible due to *three-way-handshake*.
+- The *handshake* in websocket's case happends only once, and the connection persists.
+- Common usecase of WS are exchanges, to update the trade book.
+** Examples
+- Real time applications ( they need quick updates )
+- Live Feeds ( financial trackers, news feeds, and social media updates )
+- Interactive Services ( Collaborative editing tools, live customer support chats. )
+
+** WS in Node
+
+* Messaging queues
+- Queues are usually =Servers, or EC2 instances= running =RabbitMQ, and Redis=.
+- two operations _push_, and _pull_.
+-

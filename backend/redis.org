@@ -1,0 +1,66 @@
+#+title: Redis
+
+* What is Redis
+Redis is an open-source, in-memory NoSQL key/value store =used as a database, cache, and message broker=, known for its exceptional speed, low-latency performance, and support for diverse data structures like strings, lists, and JSON. Storing data in RAM instead of disk enables it to handle high-volume data and transactions quickly.
+
+- The redis server usually runs on the port 6379.
+- Clients can be anything, CLI, Node Server, Python Server, IOT Devices, Rust, and etc.
+
+* Use of Redis
+- used as caching layer.
+* Prerequisites [tcp, sockets]
+- TCP is like a phonecall, and Sockets are like a phone.
+- When we make a phonecall, we first establish a connection, and you can be reasonably sure that the other person hears your sentences in the order you speak them.
+- TCP sends data as a continuous stream of bytes. It doesn't inherently know where one message (like a Redis command) ends and the next begins. It's up to the application on top (our Redis server) to define a protocol to handle this. This is where the Redis Serialization Protocol (RESP) will come in.
+- Server Sockets: Your server creates a "listening" socket on a specific port
+    #+begin_src javascript
+        import net from "net"
+
+        // createServer creates a new TCP server object
+        // The function inside is executed everytime a new client connects to the server.
+        const server = net.createServer(connections => {
+            // the connnections object is a net.Socket object that represents individual connections.
+            console.log('Client Connected')
+
+            //
+            connections.on("data", data => {
+                console.log("=>", data.toString)
+            })
+
+        })
+
+        server.listen(8000, () => {
+            console.log('custom redis server running of port 8000')
+        })
+    #+end_src
+
+    # connections.drop - will make some packets loss
+    # connections.some - use to call functions on chunks of the stream until returns true
+    # connections.map - map functions on all chunks of the stream
+    # connections.off - disconnect the connections
+    # connections.pause() - pause the reading of data, useful for cases in trotlling data
+    # connections.resume() - resume the reading of data
+
+* Jargon
+- first create a TCP (transmission-control-protocol) server that listens on the port 6379.
+- this TCP server will accept redis commands, and based on the commands will do things that redis server does.
+- the clients have to follow the RESP ( Redis Serialization Protocol Specification ) while sending the commands.
+
+* Implementation
+- two libraries will be used, "net" and "redis-parser".
+  - net library will provide the inbuilt tcp server
+  - redis-parser library helps parse, the data sent over by redis-cli
+- To initialize new a new TCP server, we'll have to use the =createServer()= method provided.
+  - the method takes a callback function that is run on each new connection.
+  - for each new connection, a new Socket is initialized.
+  - this socket has various events we can add eventListner to : =data=, =connect=, =end=, =string=, =close=, =error=, and so on...
+  - "data" event refers to the event of client (redis-cli) sending data to our server. We'll be using this to recieve commands from the cli-client
+- Data received has be parsed to make sense of it.
+  - here comes the redis-parser libary.
+  - the =Parser= object, given by the libray, splits the input data in an array.
+  - just using switch cases to decide what do with the object
+  - all of this can be easily done with parser.execute.
+  - the Parser object takes an object with three keys, ~returnReply~, ~returnError~, and finally ~returnFatalError~.
+  - will be using only two of those, ~returnReply~, and ~returnError~. Also, the main logic would be in ~returnReply~ key.
+  - each key has a function as a value.
+- Finally, the server has to be listened on a specific port, lets say 5173.

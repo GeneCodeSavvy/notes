@@ -1,0 +1,6 @@
+#+title: PubSub
+
+* Introduction
+PubSub is shorthand for publish/subscribe. It's an asynchronous communication system where applications can exchange messages in real time.
+
+A Publisher sends a message to the channel. Subscribers recieve the message as it becomes available. Subscribers can sign up for a channel they are interested in.
